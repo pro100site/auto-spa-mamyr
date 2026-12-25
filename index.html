@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Auto Spa — автомойка на Мамыр-4, 102в в Алматы</title>
+<meta name="description" content="Автомойка Auto Spa в Ауэзовском районе Алматы: микрорайон Мамыр-4, 102в. Комплексная мойка от 6 500 ₸, бесконтактная мойка, химчистка салона, мойка двигателя, полировка кузова. Ежедневно 08:00–02:00, 4,7 в 2ГИС.">
+<link rel="canonical" href="https://pro100site.github.io/auto-spa-mamyr/">
+<meta name="theme-color" content="#0B2B26">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Auto Spa — автомойка на Мамыр-4, 102в в Алматы">
+<meta property="og:description" content="Автомойка Auto Spa в Ауэзовском районе Алматы: микрорайон Мамыр-4, 102в. Комплексная мойка от 6 500 ₸, бесконтактная мойка, химчистка салона, мойка двигателя, полировка кузова. Ежедневно 08:00–02:00, 4,7 в 2ГИС.">
+<meta property="og:url" content="https://pro100site.github.io/auto-spa-mamyr/">
+<meta property="og:image" content="https://pro100site.github.io/auto-spa-mamyr/img/og-cover.jpg">
+<meta property="og:locale" content="kk_KZ">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,600&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:#0B2B26;color:#F4EDDF;font-family:Onest,system-ui,sans-serif;font-size:16px;line-height:1.55;overflow-x:hidden;
+ background-image:radial-gradient(900px 500px at 85% -10%,rgba(238,90,51,.16),transparent 60%),radial-gradient(700px 420px at -10% 30%,rgba(233,196,106,.08),transparent 65%)}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit}
+.wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 18px}
+h1,h2,h3,.ser{font-family:Lora,Georgia,serif;font-weight:600;line-height:1.08;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(2.1rem,9.6vw,3.9rem)}
+h2{font-size:clamp(1.72rem,6.6vw,2.7rem)}
+h3{font-size:clamp(1.12rem,4.2vw,1.34rem)}
+p{margin:0}
+.hd{position:sticky;top:0;z-index:50;background:rgba(11,43,38,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(244,237,223,.12)}
+.hd-in{display:flex;align-items:center;gap:10px;min-height:62px}
+.brand{display:flex;align-items:center;gap:9px;flex:0 1 auto;min-width:0;text-decoration:none}
+.mark{width:36px;height:36px;border-radius:50%;background:#EE5A33;color:#FBF6EA;font-family:Lora,Georgia,serif;font-weight:700;font-size:15px;line-height:36px;text-align:center;flex:0 0 auto;letter-spacing:.02em}
+.brand-txt{display:flex;flex-direction:column;min-width:0}
+.brand-name{font-family:Lora,Georgia,serif;font-weight:700;font-size:19px;line-height:1.05}
+.brand-sub{font-size:11px;line-height:1.25;color:#9DB8B0;white-space:nowrap;display:none}
+@media(min-width:600px){.brand-sub{display:block}}
+.hd-tel{flex:0 0 auto;display:inline-flex;align-items:center;min-height:44px;padding:0 13px;border-radius:999px;background:#E9C46A;color:#14120E;font-weight:700;font-size:13px;text-decoration:none;white-space:nowrap}
+.hero{padding:22px 0 6px}
+.hero-grid{display:grid;gap:20px}
+.kick{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#E9C46A}
+.kick::before{content:"";width:20px;height:1px;background:#EE5A33;box-shadow:0 0 10px #EE5A33}
+.hero h1{margin:12px 0 14px}
+.hero h1 em{font-style:italic;color:#EE5A33}
+.lead{color:#C8D6D0;font-size:clamp(1rem,4.2vw,1.1rem);max-width:33em}
+.rate{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:16px 0 18px;font-size:14px}
+.rstar{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(233,196,106,.14);border:1px solid rgba(233,196,106,.5);font-weight:700;color:#F1D58C}
+.rmut{color:#94ACA5}
+.cta{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:14px;text-decoration:none;font-weight:700;font-size:15px;text-align:center;padding:0 12px;border:1px solid transparent}
+.btn-wa{background:#EE5A33;color:#FFF6EC}
+.btn-call{background:rgba(244,237,223,.06);border-color:rgba(244,237,223,.28);color:#F4EDDF}
+.paynote{margin-top:10px;font-size:13px;color:#8AA39C}
+.hero-fig{position:relative;margin:0;border-radius:24px;overflow:hidden;background:#123B34;border:1px solid rgba(233,196,106,.22)}
+.hero-fig img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/5}
+.hero-fig figcaption{position:absolute;left:12px;right:12px;bottom:12px;padding:10px 12px;border-radius:12px;background:rgba(8,30,26,.74);backdrop-filter:blur(6px);font-size:13px;color:#EDE5D4;line-height:1.35}
+.seal{position:absolute;top:12px;right:12px;width:88px;height:88px;border-radius:50%;background:#EE5A33;color:#FFF6EC;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-9deg);box-shadow:0 8px 24px rgba(0,0,0,.35);border:2px solid rgba(255,246,236,.75)}
+.seal b{font-family:Lora,Georgia,serif;font-size:27px;line-height:1}
+.seal span{font-size:9px;letter-spacing:.16em;text-transform:uppercase;line-height:1.3;margin-top:2px}
+section{padding:48px 0 0}
+.lb{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#EE5A33}
+.sub{color:#B9CCC6;margin-top:10px;max-width:46em;font-size:15px}
+/* меню-прайс */
+.menu-card{margin-top:22px;background:#FBF6EA;color:#14120E;border-radius:26px;padding:22px 16px 16px;box-shadow:0 24px 60px rgba(0,0,0,.28)}
+.menu-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:2px solid #14120E;padding-bottom:12px}
+.menu-top .ser{font-size:clamp(1.5rem,5.6vw,2.1rem);font-weight:700}
+.menu-top .m{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#6B6254;white-space:nowrap}
+.mrow{display:grid;grid-template-columns:1fr;gap:3px 12px;padding:15px 2px 13px;border-bottom:1px dashed rgba(20,18,14,.28)}
+.mname{display:flex;align-items:baseline;gap:8px}
+.mnum{font-family:Lora,Georgia,serif;font-size:15px;color:#B4613F;flex:0 0 auto}
+.mrow h3{font-size:clamp(1.08rem,4.4vw,1.3rem);font-weight:600}
+.mprice{font-family:Lora,Georgia,serif;font-weight:700;font-size:clamp(1rem,4vw,1.14rem);color:#0B2B26}
+.mrow .mnote{grid-column:1/-1;color:#5F574B;font-size:14px;line-height:1.4}
+.mfoot{margin-top:14px;font-size:13px;color:#5F574B}
+/* пока моют */
+.while-grid{display:grid;gap:10px;margin-top:20px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.wcard{background:#123B34;border:1px solid rgba(233,196,106,.18);border-radius:18px;padding:16px 14px}
+.wcard .ico{width:34px;height:34px;border-radius:10px;background:rgba(238,90,51,.16);color:#F1A48C;display:flex;align-items:center;justify-content:center;font-family:Lora,Georgia,serif;font-weight:700;font-size:15px;margin-bottom:10px}
+.wcard h3{font-size:1.06rem;margin-bottom:5px}
+.wcard p{font-size:13.5px;color:#B3C8C1;line-height:1.45}
+/* фото */
+.shots{display:grid;gap:10px;margin-top:22px;grid-template-columns:1fr 1fr}
+.shot{position:relative;margin:0;border-radius:18px;overflow:hidden;background:#123B34;aspect-ratio:4/3}
+.shot.wide{grid-column:1/-1;aspect-ratio:16/9}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shot figcaption{position:absolute;left:10px;right:10px;bottom:10px;font-size:12.5px;color:#F4EDDF;background:rgba(8,30,26,.68);display:inline-block;width:auto;max-width:calc(100% - 20px);padding:5px 9px;border-radius:8px;line-height:1.3}
+/* отзывы */
+.rev-grid{display:grid;gap:10px;margin-top:20px}
+.qcard{background:#FBF6EA;color:#14120E;border-radius:20px;padding:18px 16px;position:relative}
+.qcard::before{content:"«";position:absolute;right:14px;top:4px;font-family:Lora,Georgia,serif;font-size:54px;line-height:1;color:rgba(238,90,51,.35)}
+.qcard p{font-size:15px;line-height:1.5;padding-right:22px}
+.qwho{margin-top:10px;font-size:13px;color:#6B6254;font-weight:600}
+.rev-more{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;color:#E9C46A;font-weight:600;font-size:14px;text-decoration:none;border-bottom:1px solid rgba(233,196,106,.4)}
+/* как доехать */
+.go-grid{display:grid;gap:18px;margin-top:22px}
+.go-list{display:grid;gap:0;border-top:1px solid rgba(244,237,223,.16)}
+.go-row{display:grid;grid-template-columns:88px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid rgba(244,237,223,.16);font-size:15px}
+.go-row dt{color:#8AA39C;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding-top:2px}
+.go-row dd{margin:0;color:#EDE5D4}
+.go-row a{color:#E9C46A;text-decoration:none}
+.mapbox{border-radius:20px;overflow:hidden;border:1px solid rgba(233,196,106,.24);background:#123B34;min-height:300px}
+#map{height:320px;width:100%}
+@media(min-width:900px){#map{height:100%;min-height:420px}}
+.go-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+/* финал */
+.last{margin-top:48px;background:linear-gradient(135deg,#EE5A33,#C8431F);border-radius:26px;padding:26px 18px;color:#FFF6EC}
+.last h2{color:#FFF6EC}
+.last p{margin-top:10px;color:rgba(255,246,236,.9);font-size:15px;max-width:36em}
+.last .cta{margin-top:18px;max-width:460px}
+.last .btn-wa{background:#FFF6EC;color:#8A2B11}
+.last .btn-call{background:rgba(255,246,236,.12);border-color:rgba(255,246,236,.5);color:#FFF6EC}
+footer{padding:34px 0 96px;color:#93ADA6;font-size:13px}
+.foot-in{display:flex;flex-direction:column;gap:8px;border-top:1px solid rgba(244,237,223,.14);padding-top:18px}
+.made{color:#E9C46A;text-decoration:none;font-weight:600}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:rgba(8,30,26,.92);backdrop-filter:blur(10px);border-top:1px solid rgba(233,196,106,.2)}
+.bar a{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:13px;font-weight:700;font-size:14px;text-decoration:none}
+.bar .b1{background:#EE5A33;color:#FFF6EC}
+.bar .b2{background:rgba(244,237,223,.1);color:#F4EDDF;border:1px solid rgba(244,237,223,.25)}
+@media(min-width:700px){.bar{display:none}footer{padding-bottom:34px}}
+@media(min-width:820px){
+  .hero{padding:34px 0 8px}
+  .hero-grid{grid-template-columns:1.04fr .96fr;align-items:center;gap:32px}
+  .hero-fig img{aspect-ratio:4/4.6}
+  .cta{grid-template-columns:auto auto;justify-content:start}
+  .btn{padding:0 24px}
+  .mrow{grid-template-columns:1fr auto;align-items:baseline}
+  .mprice{white-space:nowrap}
+  .while-grid{grid-template-columns:repeat(3,1fr)}
+  .rev-grid{grid-template-columns:repeat(3,1fr)}
+  .go-grid{grid-template-columns:1fr 1fr;align-items:start}
+  .last{padding:40px 36px;margin-top:56px}
+  .last .cta{grid-template-columns:auto auto}
+  .shots{grid-template-columns:1.2fr .8fr .8fr .8fr}
+  .shot.wide{grid-column:auto;aspect-ratio:16/11}
+}
+</style>
+</head>
+<body id="top">
+<header class="hd">
+  <div class="wrap hd-in">
+    <a class="brand" href="#top">
+      <span class="mark">AS</span>
+      <span class="brand-txt"><span class="brand-name">Auto Spa</span><span class="brand-sub">автомойка · Мамыр-4</span></span>
+    </a>
+    <a class="hd-tel" href="tel:+77010772999">+7 701 077 29 99</a>
+  </div>
+</header>
+<main>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="kick">Мамыр-4 · у метро «Сары-Арка»</span>
+      <h1>Моют быстро.<br>Кофе — пока ждёте.</h1>
+      <p class="lead">Auto Spa на Мамыр-4: комплексная мойка, химчистка салона, мойка двигателя и полировка. Каждый день с 08:00 до 02:00.</p>
+      <div class="rate">
+        <span class="rstar">★ 4,7 в 2ГИС</span>
+        <span class="rmut">174 отзыва · 52 фото</span>
+      </div>
+      <div class="cta">
+        <a class="btn btn-wa" href="https://wa.me/77010772999" target="_blank" rel="noopener">Написать в WhatsApp</a>
+        <a class="btn btn-call" href="tel:+77010772999">Позвонить</a>
+      </div>
+      <p class="paynote">Запись — по звонку и в WhatsApp</p>
+    </div>
+    <figure class="hero-fig">
+      <img src="img/hero.jpg" width="900" height="1125" alt="Мойка автомобиля в боксе Auto Spa на Мамыр-4">
+      <div class="seal"><b>AS</b><span>Мамыр-4</span></div>
+      <figcaption>Бокс на Мамыр-4, 102в · 1 этаж</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="wrap">
+    <span class="lb">Прайс из 2ГИС</span>
+    <h2>Меню мойки</h2>
+    <p class="sub">Цены и состав — из карточки 2ГИС на 25.12.2026. На услуги без цены стоимость называют на месте до начала работ.</p>
+    <div class="menu-card">
+      <div class="menu-top"><span class="ser">Auto Spa</span><span class="m">2ГИС · 25.12.2026</span></div>
+      <div class="mrow">
+        <div class="mname"><span class="mnum">01</span><h3>Комплексная мойка</h3></div>
+        <span class="mprice">от 6 500 ₸</span>
+        <p class="mnote">Кузов и салон. Состав уточняет администратор на месте.</p>
+      </div>
+      <div class="mrow">
+        <div class="mname"><span class="mnum">02</span><h3>Бесконтактная мойка</h3></div>
+        <span class="mprice">цену уточняют на месте</span>
+        <p class="mnote">Пена и вода — без щёток.</p>
+      </div>
+      <div class="mrow">
+        <div class="mname"><span class="mnum">03</span><h3>Химчистка салона</h3></div>
+        <span class="mprice">цену уточняют на месте</span>
+        <p class="mnote">Глубокая чистка салона, возможна запись.</p>
+      </div>
+      <div class="mrow">
+        <div class="mname"><span class="mnum">04</span><h3>Мойка двигателя</h3></div>
+        <span class="mprice">цену уточняют на месте</span>
+        <p class="mnote">Есть в списке услуг карточки 2ГИС.</p>
+      </div>
+      <div class="mrow">
+        <div class="mname"><span class="mnum">05</span><h3>Полировка кузова</h3></div>
+        <span class="mprice">цену уточняют на месте</span>
+        <p class="mnote">Есть в списке услуг карточки 2ГИС.</p>
+      </div>
+      <p class="mfoot">Оплата: наличные, карта, перевод с карты, QR-код.</p>
+    </div>
+  </div>
+</section>
+
+<section id="while">
+  <div class="wrap">
+    <span class="lb">Пока моют машину</span>
+    <h2>Можно выпить кофе и не стоять над душой</h2>
+    <p class="sub">Всё, что указано в карточке 2ГИС, — кафе, напитки с собой, зал ожидания и Wi-Fi.</p>
+    <div class="while-grid">
+      <div class="wcard"><div class="ico">01</div><h3>Кофе и чай с собой</h3><p>Напитки с собой — указано в карточке 2ГИС.</p></div>
+      <div class="wcard"><div class="ico">02</div><h3>Зал ожидания</h3><p>Есть где подождать, пока моют машину.</p></div>
+      <div class="wcard"><div class="ico">03</div><h3>Wi-Fi для клиентов</h3><p>Бесплатная точка доступа в зале ожидания.</p></div>
+      <div class="wcard"><div class="ico">04</div><h3>До 5 машин</h3><p>В списке услуг карточки 2ГИС указано «до 5 машин».</p></div>
+      <div class="wcard"><div class="ico">05</div><h3>Возможна запись</h3><p>Позвоните или напишите в WhatsApp — подскажут время.</p></div>
+      <div class="wcard"><div class="ico">06</div><h3>Оплата картой и QR</h3><p>Наличные, карта, перевод с карты, QR-код.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="shots">
+  <div class="wrap">
+    <span class="lb">Фото</span>
+    <h2>Как выглядит мойка</h2>
+    <div class="shots">
+      <figure class="shot wide"><img src="img/post.jpg" width="1280" height="720" alt="Посты автомойки Auto Spa вечером" loading="lazy"><figcaption>Посты, где моют машину</figcaption></figure>
+      <figure class="shot"><img src="img/foam.jpg" width="760" height="570" alt="Бесконтактная пена на кузове" loading="lazy"><figcaption>Пена и вода без щёток</figcaption></figure>
+      <figure class="shot"><img src="img/interior.jpg" width="760" height="570" alt="Салон после химчистки" loading="lazy"><figcaption>Салон после химчистки</figcaption></figure>
+      <figure class="shot"><img src="img/coffee.jpg" width="760" height="570" alt="Кофе в зале ожидания" loading="lazy"><figcaption>Кофе, пока ждёте</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="wrap">
+    <span class="lb">Отзывы из 2ГИС</span>
+    <h2>Что пишут те, кто моется здесь годами</h2>
+    <div class="rev-grid">
+      <div class="qcard"><p>Уже 3 года мою здесь машину. Всегда чисто, быстро и качественно. Спасибо за хороший сервис!</p><div class="qwho">Жанболат Б. · 2ГИС</div></div>
+      <div class="qcard"><p>Помыли быстро и без разводов. И очередь быстро прошла. Стоимость порадовала — думала, выйдет раза в 1,5 дороже.</p><div class="qwho">Айгерим К. · 2ГИС</div></div>
+      <div class="qcard"><p>Постоянно моюсь здесь, чисто и быстро, администраторы долго не держат. Советую эту мойку.</p><div class="qwho">Нуркасым А. · 2ГИС</div></div>
+    </div>
+    <a class="rev-more" href="https://2gis.kz/almaty/firm/70000001040894558/tab/reviews" target="_blank" rel="noopener">Все 174 отзыва в 2ГИС →</a>
+  </div>
+</section>
+
+<section id="go">
+  <div class="wrap">
+    <span class="lb">Как доехать</span>
+    <h2>Мамыр-4, 102в — 140 метров от метро</h2>
+    <div class="go-grid">
+      <div>
+        <dl class="go-list">
+          <div class="go-row"><dt>Адрес</dt><dd>Микрорайон Мамыр-4, 102в, 1 этаж</dd></div>
+          <div class="go-row"><dt>Район</dt><dd>Ауэзовский район, Алматы, 050036</dd></div>
+          <div class="go-row"><dt>Метро</dt><dd>«Сары-Арка» — около 140 м пешком</dd></div>
+          <div class="go-row"><dt>Часы</dt><dd>Ежедневно 08:00–02:00</dd></div>
+          <div class="go-row"><dt>Телефон</dt><dd><a href="tel:+77010772999">+7 701 077 29 99</a></dd></div>
+          <div class="go-row"><dt>Оплата</dt><dd>Наличные, карта, перевод, QR-код</dd></div>
+        </dl>
+        <div class="go-btns">
+          <a class="btn btn-wa" href="https://2gis.kz/almaty/firm/70000001040894558" target="_blank" rel="noopener">Маршрут в 2ГИС</a>
+          <a class="btn btn-call" href="https://yandex.ru/maps/org/auto_spa/88299632678/" target="_blank" rel="noopener">Яндекс.Карты</a>
+        </div>
+      </div>
+      <div class="mapbox"><div id="map" role="application" aria-label="Карта: Auto Spa, микрорайон Мамыр-4, 102в"></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="last">
+      <h2>Приезжайте — или напишите, и подскажем время</h2>
+      <p>Каждый день с 08:00 до 02:00. В WhatsApp уточнят время и цену до мойки.</p>
+      <div class="cta">
+        <a class="btn btn-wa" href="https://wa.me/77010772999" target="_blank" rel="noopener">Написать в WhatsApp</a>
+        <a class="btn btn-call" href="tel:+77010772999">Позвонить</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap foot-in">
+    <span>Auto Spa · Алматы, микрорайон Мамыр-4, 102в · ежедневно 08:00–02:00</span>
+    <span><a class="made" href="https://fntai.org" target="_blank" rel="noopener">Сайт сделан бесплатно · FNT AI</a></span>
+  </div>
+</footer>
+<div class="bar">
+  <a class="b1" href="https://wa.me/77010772999" target="_blank" rel="noopener">WhatsApp</a>
+  <a class="b2" href="tel:+77010772999">Позвонить</a>
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+var m = L.map('map', {scrollWheelZoom:false}).setView([43.218745, 76.851225], 16);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'© OpenStreetMap'}).addTo(m);
+L.circleMarker([43.218745, 76.851225], {radius:10, color:'#EE5A33', fillColor:'#EE5A33', fillOpacity:1, weight:3}).addTo(m).bindPopup('Auto Spa — микрорайон Мамыр-4, 102в');
+</script>
+<style>
+.lng-wrap{display:flex;justify-content:center;flex:1 1 auto;min-width:0;padding:0 8px}
+.lng{display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:4px;
+  background:rgba(10,14,20,.55);border-radius:999px;backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.lng button{display:flex;align-items:center;gap:5px;border:0;cursor:pointer;padding:4px 8px;
+  border-radius:999px;background:transparent;color:#fff;font:600 11px/1 system-ui,sans-serif;
+  letter-spacing:.04em;opacity:.75;transition:background .15s,opacity .15s}
+.lng button.on{background:#fff;color:#0B1220;opacity:1}
+.lng svg{width:16px;height:11px;border-radius:2px;display:block}
+@media(max-width:520px){.lng button{padding:3px 6px;font-size:10px}.lng b{display:none}.lng-wrap{padding:0 4px}}
+</style>
+<script>
+(function(){
+  var DICT = {"Auto Spa — автомойка на Мамыр-4, 102в в Алматы": "Auto Spa — Алматыдағы Мамыр-4, 102в мекенжайындағы көлік жуу орны", "автомойка · Мамыр-4": "көлік жуу · Мамыр-4", "Мамыр-4 · у метро «Сары-Арка»": "Мамыр-4 · «Сары-Арқа» метросының жанында", "Моют быстро.": "Тез жуады.", "Кофе — пока ждёте.": "Күтіп тұрғанда — кофе.", "Auto Spa на Мамыр-4: комплексная мойка, химчистка салона, мойка двигателя и полировка. Каждый день с 08:00 до 02:00.": "Мамыр-4-тегі Auto Spa: кешенді жуу, салонды химиялық тазалау, қозғалтқышты жуу және жылтырату. Күн сайын 08:00-ден 02:00-ге дейін.", "★ 4,7 в 2ГИС": "★ 2ГИС-те 4,7", "174 отзыва · 52 фото": "174 пікір · 52 фото", "Написать в WhatsApp": "WhatsApp-қа жазу", "Позвонить": "Қоңырау шалу", "Запись — по звонку и в WhatsApp": "Жазылу — қоңырау және WhatsApp арқылы", "Мамыр-4": "Мамыр-4", "Бокс на Мамыр-4, 102в · 1 этаж": "Мамыр-4, 102в боксі · 1-қабат", "Прайс из 2ГИС": "2ГИС-тегі прайс", "Меню мойки": "Жуу мәзірі", "Цены и состав — из карточки 2ГИС на 25.12.2026. На услуги без цены стоимость называют на месте до начала работ.": "Баға мен құрам — 25.12.2026 жылғы 2ГИС карточкасынан. Бағасы жоқ қызметтердің құнын жұмыс басталғанға дейін орнында айтады.", "2ГИС · 25.12.2026": "2ГИС · 25.12.2026", "Комплексная мойка": "Кешенді жуу", "от 6 500 ₸": "6 500 ₸-ден", "Кузов и салон. Состав уточняет администратор на месте.": "Шанақ және салон. Құрамын әкімші орнында нақтылайды.", "Бесконтактная мойка": "Байланыссыз жуу", "цену уточняют на месте": "бағасын орнында нақтылайды", "Пена и вода — без щёток.": "Көбік пен су — щеткасыз.", "Химчистка салона": "Салонды химиялық тазалау", "Глубокая чистка салона, возможна запись.": "Салонды терең тазалау, жазылуға болады.", "Мойка двигателя": "Қозғалтқышты жуу", "Есть в списке услуг карточки 2ГИС.": "2ГИС карточкасының қызметтер тізімінде бар.", "Полировка кузова": "Шанақты жылтырату", "Оплата: наличные, карта, перевод с карты, QR-код.": "Төлем: қолма-қол, карта, картадан аударым, QR-код.", "Пока моют машину": "Көлікті жуып жатқанда", "Можно выпить кофе и не стоять над душой": "Кофе ішіп күте беруге болады", "Всё, что указано в карточке 2ГИС, — кафе, напитки с собой, зал ожидания и Wi-Fi.": "2ГИС карточкасында көрсетілгеннің бәрі — кафе, өзіңізбен алып кететін сусындар, күту залы және Wi-Fi.", "Кофе и чай с собой": "Кофе және шай с собой", "Напитки с собой — указано в карточке 2ГИС.": "Қолға алып кететін сусындар — 2ГИС карточкасында көрсетілген.", "Зал ожидания": "Күту залы", "Есть где подождать, пока моют машину.": "Көлікті жуғанша күтіп тұратын орын бар.", "Wi-Fi для клиентов": "Клиенттерге Wi-Fi", "Бесплатная точка доступа в зале ожидания.": "Күту залында тегін интернет.", "До 5 машин": "5 көлікке дейін", "В списке услуг карточки 2ГИС указано «до 5 машин».": "2ГИС карточкасының қызметтер тізімінде «5 көлікке дейін» деп көрсетілген.", "Возможна запись": "Жазылуға болады", "Позвоните или напишите в WhatsApp — подскажут время.": "Қоңырау шалыңыз немесе WhatsApp-қа жазыңыз — уақытты айтады.", "Оплата картой и QR": "Картамен және QR арқылы төлем", "Наличные, карта, перевод с карты, QR-код.": "Қолма-қол, карта, картадан аударым, QR-код.", "Фото": "Фото", "Как выглядит мойка": "Жуу орны қалай көрінеді", "Посты, где моют машину": "Көлік жуатын бекеттер", "Пена и вода без щёток": "Щеткасыз көбік пен су", "Салон после химчистки": "Химиялық тазалаудан кейінгі салон", "Кофе, пока ждёте": "Күтіп тұрғанда кофе", "Отзывы из 2ГИС": "2ГИС-тегі пікірлер", "Что пишут те, кто моется здесь годами": "Жылдар бойы осында жуатындар не дейді", "Уже 3 года мою здесь машину. Всегда чисто, быстро и качественно. Спасибо за хороший сервис!": "3 жылдан бері көлігімді осында жуамын. Әрқашан таза, жылдам және сапалы. Жақсы қызмет үшін рақмет!", "Жанболат Б. · 2ГИС": "Жанболат Б. · 2ГИС", "Помыли быстро и без разводов. И очередь быстро прошла. Стоимость порадовала — думала, выйдет раза в 1,5 дороже.": "Тез жуып, із қалдырмады. Кезек те тез өтті. Бағасы қуантты — 1,5 есе қымбат болады деп ойлағанмын.", "Айгерим К. · 2ГИС": "Айгерим К. · 2ГИС", "Постоянно моюсь здесь, чисто и быстро, администраторы долго не держат. Советую эту мойку.": "Үнемі осында жуамын, таза әрі жылдам, әкімшілер ұзақ ұстамайды. Осы жууды ұсынамын.", "Нуркасым А. · 2ГИС": "Нуркасым А. · 2ГИС", "Все 174 отзыва в 2ГИС →": "2ГИС-тегі барлық 174 пікір →", "Как доехать": "Жету жолы", "Мамыр-4, 102в — 140 метров от метро": "Мамыр-4, 102в — метродан 140 метр", "Адрес": "Мекенжай", "Микрорайон Мамыр-4, 102в, 1 этаж": "Мамыр-4 шағын ауданы, 102в, 1-қабат", "Район": "Аудан", "Ауэзовский район, Алматы, 050036": "Әуезов ауданы, Алматы, 050036", "Метро": "Метро", "«Сары-Арка» — около 140 м пешком": "«Сары-Арқа» — жаяу 140 м шамасында", "Часы": "Жұмыс уақыты", "Ежедневно 08:00–02:00": "Күн сайын 08:00–02:00", "Телефон": "Телефон", "Оплата": "Төлем", "Наличные, карта, перевод, QR-код": "Қолма-қол, карта, аударым, QR-код", "Маршрут в 2ГИС": "2ГИС-те бағыт", "Яндекс.Карты": "Яндекс.Карталар", "Приезжайте — или напишите, и подскажем время": "Келіңіз — немесе жазыңыз, уақытын айтамыз", "Каждый день с 08:00 до 02:00. В WhatsApp уточнят время и цену до мойки.": "Күн сайын 08:00-ден 02:00-ге дейін. WhatsApp-та жууға дейін уақыты мен бағасын нақтылайды.", "Auto Spa · Алматы, микрорайон Мамыр-4, 102в · ежедневно 08:00–02:00": "Auto Spa · Алматы, Мамыр-4 шағын ауданы, 102в · күн сайын 08:00–02:00", "Сайт сделан бесплатно · FNT AI": "Сайт тегін жасалды · FNT AI", "Мойка автомобиля в боксе Auto Spa на Мамыр-4": "Мамыр-4-тегі Auto Spa боксінде көлікті жуу", "Посты автомойки Auto Spa вечером": "Кешкі Auto Spa көлік жуу бекеттері", "Бесконтактная пена на кузове": "Шанақтағы байланыссыз көбік", "Кофе в зале ожидания": "Күту залындағы кофе", "Карта: Auto Spa, микрорайон Мамыр-4, 102в": "Карта: Auto Spa, Мамыр-4 шағын ауданы, 102в"};
+  var DEFAULT = 'kk';
+  var KEY = 'prosite_lang';
+  var root = document.documentElement;
+  var TITLE0 = document.title;
+
+  function walk(node, cb){
+    if (node.nodeType === 3) { cb(node); return; }
+    if (node.nodeType !== 1) return;
+    if (node.tagName === 'SCRIPT' || node.tagName === 'STYLE' || node.tagName === 'TEXTAREA') return;
+    if (node.classList && node.classList.contains('lng')) return;
+    for (var i = 0; i < node.childNodes.length; i++) walk(node.childNodes[i], cb);
+  }
+  function swapAttr(el, name){
+    var v = el.getAttribute(name);
+    if (!v) return;
+    if (el.getAttribute('data-orig-' + name) === null) el.setAttribute('data-orig-' + name, v);
+    var key = v.trim();
+    if (DICT[key]) el.setAttribute(name, v.replace(key, DICT[key]));
+    else {
+      var orig = el.getAttribute('data-orig-' + name);
+      if (orig) el.setAttribute(name, orig);
+    }
+  }
+  function translate(){
+    walk(document.body, function (t) {
+      var v = t.nodeValue;
+      if (!v || !v.trim()) return;
+      if (t.__ru === undefined) t.__ru = v;
+      var key = v.trim();
+      if (DICT[key]) {
+        var pre = v.slice(0, v.indexOf(key));
+        var post = v.slice(v.indexOf(key) + key.length);
+        t.nodeValue = pre + DICT[key] + post;
+      } else {
+        t.nodeValue = t.__ru;
+      }
+    });
+    ['alt','aria-label','title','placeholder'].forEach(function (a) {
+      document.querySelectorAll('[' + a + ']').forEach(function (el) { swapAttr(el, a); });
+    });
+    document.title = DICT[document.title.trim()] || TITLE0;
+  }
+  function setLang(lang){
+    var kk = lang === 'kk';
+    if (kk) translate();
+    else walk(document.body, function (t) { if (t.__ru !== undefined) t.nodeValue = t.__ru; });
+    if (!kk) {
+      document.title = TITLE0;
+      ['alt','aria-label','title','placeholder'].forEach(function (a) {
+        document.querySelectorAll('[' + a + ']').forEach(function (el) {
+          var o = el.getAttribute('data-orig-' + a);
+          if (o) el.setAttribute(a, o);
+        });
+      });
+    }
+    root.setAttribute('lang', kk ? 'kk' : 'ru');
+    document.querySelectorAll('.lng button').forEach(function (b) {
+      b.classList.toggle('on', b.getAttribute('data-lang') === lang);
+    });
+    try { localStorage.setItem(KEY, lang); } catch (e) {}
+  }
+
+  var sw = document.createElement('div');
+  sw.className = 'lng';
+  sw.setAttribute('role', 'group');
+  sw.setAttribute('aria-label', 'Тіл / Язык');
+  sw.innerHTML = '<button type="button" data-lang="kk">' + "<svg viewBox=\"0 0 16 11\" width=\"16\" height=\"11\" aria-hidden=\"true\"><rect width=\"16\" height=\"11\" fill=\"#00AFCA\"/><circle cx=\"8\" cy=\"5.5\" r=\"2.2\" fill=\"#FEC50C\"/><circle cx=\"8\" cy=\"5.5\" r=\"1\" fill=\"#00AFCA\"/><path d=\"M2.4 5.5c1.2-1.1 2.4-1.1 3.6 0-1.2 1.1-2.4 1.1-3.6 0z\" fill=\"#FEC50C\"/><path d=\"M10 5.5c1.2-1.1 2.4-1.1 3.6 0-1.2 1.1-2.4 1.1-3.6 0z\" fill=\"#FEC50C\"/></svg>" + '<b>KZ</b></button>' +
+                 '<button type="button" data-lang="ru">' + "<svg viewBox=\"0 0 16 11\" width=\"16\" height=\"11\" aria-hidden=\"true\"><rect width=\"16\" height=\"3.67\" fill=\"#fff\"/><rect y=\"3.67\" width=\"16\" height=\"3.67\" fill=\"#0039A6\"/><rect y=\"7.34\" width=\"16\" height=\"3.66\" fill=\"#D52B1E\"/></svg>" + '<b>RU</b></button>';
+  var bar = document.createElement('div');
+  bar.className = 'lng-wrap';
+  bar.appendChild(sw);
+  var hdBox = document.querySelector('header .hd-in') || document.querySelector('header .wrap') || document.querySelector('header');
+  if (hdBox) {
+    var tel = hdBox.querySelector('a[href^="tel:"], .hd-tel, .tel');
+    if (tel && tel.parentNode === hdBox) hdBox.insertBefore(bar, tel);
+    else hdBox.appendChild(bar);
+  } else {
+    document.body.insertBefore(bar, document.body.firstChild);
+  }
+  sw.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    setLang(b.getAttribute('data-lang'));
+  });
+
+  var lang = DEFAULT;
+  try { lang = localStorage.getItem(KEY) || DEFAULT; } catch (e) {}
+  setLang(lang);
+})();
+</script>
+</body>
+</html>
